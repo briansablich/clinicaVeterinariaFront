@@ -1,44 +1,50 @@
-<div class="d-flex">
-  @for (d of duenioService.duenios; track $index) {
-  <div class="card m-3" style="width: 18rem;">
-    <div class="card-body">
-      <h3 class="card-title">{{ d.idDuenio }}: {{ d.nombre }} {{ d.apellido }}</h3>
-      <p class="card-text"> DNI: {{ d.dni }}, TEL: {{ d.celular }}</p>
-      <h4>Mascotas:</h4>
-      <div>
-        @for (m of d.listaMascotas; track $index) {
-        <div class="card w-75 mb-3">
-          <div class="card-body">
-            <h5 class="card-title">{{ $index + 1 }}: {{ m.nombre }}</h5>
-            <p class="card-text">{{ m.especie }}, color {{ m.color }} </p>
-          </div>
-        </div>
-        }
-
-      </div>
-      <a href="#" class="btn btn-primary m-1">Editar</a>
-      <button type="button" class="btn btn-danger m-1" data-bs-toggle="modal"
-        [attr.data-bs-target]="'#deleteModal' + d.idDuenio">Eliminar</button>
-
-      <!-- Modal -->
-      <div class="modal fade" id="deleteModal{{ d.idDuenio }}" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h1 class="modal-title fs-5" id="deleteModalLabel">¿Realmente desea eliminar a {{ d.apellido }} ?</h1>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-              {{ d.nombre }} {{d.apellido}} DNI: {{d.dni}}
-            </div>
-            <div class="modal-footer">
-              <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Cancelar</button>
-              <button (click)="deleteDuenio(d.idDuenio)" type="button" class="btn btn-danger" data-bs-dismiss="modal">Eliminar</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  }
+<div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+  <h1 class="h3 mb-0">Dueños</h1>
+  <a routerLink="/duenios/nuevo" class="btn btn-primary">+ Nuevo dueño</a>
 </div>
+
+<input type="search" class="form-control mb-3" placeholder="Buscar por nombre, apellido, DNI o mascota…"
+       [value]="busqueda()" (input)="busqueda.set($any($event.target).value)" aria-label="Buscar dueños">
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+} @else if (duenios() === null) {
+  <div class="text-center text-secondary py-5"><span class="spinner-border"></span></div>
+} @else {
+  <div class="row g-3">
+    @for (d of filtrados(); track d.id) {
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h2 class="h5 card-title mb-1">{{ d.apellido }}, {{ d.nombre }}</h2>
+            <p class="small text-secondary mb-3">DNI {{ d.dni }} · 📱 {{ d.celular }}</p>
+            @for (m of d.mascotas; track m.id) {
+              <a [routerLink]="['/mascotas', m.id]" class="badge rounded-pill text-bg-light border text-decoration-none fw-normal me-1 mb-1 fs-6">
+                {{ emoji(m.especie) }} {{ m.nombre }}
+              </a>
+            } @empty {
+              <span class="small text-secondary">Sin mascotas registradas</span>
+            }
+          </div>
+          <div class="card-footer bg-transparent d-flex gap-2">
+            <a [routerLink]="['/mascotas/nueva']" [queryParams]="{ duenio: d.id }" class="btn btn-sm btn-outline-primary">+ Mascota</a>
+            <a [routerLink]="['/duenios', d.id, 'editar']" class="btn btn-sm btn-outline-secondary">Editar</a>
+            <button type="button" class="btn btn-sm btn-outline-danger ms-auto" (click)="pedirEliminar(d)">Eliminar</button>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <p class="text-secondary">No hay dueños que coincidan con la búsqueda.</p>
+    }
+  </div>
+}
+
+@if (aEliminar(); as d) {
+  <app-confirm-dialog
+    title="Eliminar dueño"
+    [message]="'¿Querés eliminar a ' + d.nombre + ' ' + d.apellido + '?'"
+    [error]="errorEliminar()"
+    [busy]="eliminando()"
+    (confirmed)="confirmarEliminar()"
+    (cancelled)="aEliminar.set(null)" />
+}

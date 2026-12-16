@@ -1,0 +1,58 @@
+<div class="col-lg-7">
+  <a routerLink="/mascotas" class="small text-decoration-none">← Volver a mascotas</a>
+  <h1 class="h3 mt-2 mb-3">{{ editando ? 'Editar mascota' : 'Nueva mascota' }}</h1>
+
+  @if (apiError(); as err) {
+    <div class="alert alert-danger">{{ err.message }}</div>
+  }
+
+  @if (cargando()) {
+    <div class="text-center text-secondary py-5"><span class="spinner-border"></span></div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="guardar()" novalidate class="card card-body">
+      <div class="row g-3">
+        <div class="col-12">
+          <label for="idDuenio" class="form-label">Dueño</label>
+          <select id="idDuenio" class="form-select" formControlName="idDuenio" [class.is-invalid]="invalido('idDuenio') || apiError()?.fieldErrors?.['idDuenio']">
+            <option [ngValue]="null" disabled>Elegí un dueño…</option>
+            @for (d of duenios(); track d.id) {
+              <option [ngValue]="d.id">{{ d.apellido }}, {{ d.nombre }} (DNI {{ d.dni }})</option>
+            }
+          </select>
+          <div class="invalid-feedback">{{ apiError()?.fieldErrors?.['idDuenio'] ?? 'Elegí el dueño de la mascota.' }}</div>
+          <div class="form-text">¿No está en la lista? <a routerLink="/duenios/nuevo">Registrá un dueño nuevo</a>.</div>
+        </div>
+        <div class="col-sm-6">
+          <label for="nombre" class="form-label">Nombre</label>
+          <input id="nombre" class="form-control" formControlName="nombre" [class.is-invalid]="invalido('nombre') || apiError()?.fieldErrors?.['nombre']">
+          <div class="invalid-feedback">{{ apiError()?.fieldErrors?.['nombre'] ?? 'Ingresá el nombre (hasta 40 caracteres).' }}</div>
+        </div>
+        <div class="col-sm-6">
+          <label for="especie" class="form-label">Especie</label>
+          <input id="especie" class="form-control" formControlName="especie" list="especies" [class.is-invalid]="invalido('especie') || apiError()?.fieldErrors?.['especie']">
+          <datalist id="especies">
+            @for (e of especies; track e) { <option [value]="e"></option> }
+          </datalist>
+          <div class="invalid-feedback">{{ apiError()?.fieldErrors?.['especie'] ?? 'Ingresá la especie.' }}</div>
+        </div>
+        <div class="col-sm-6">
+          <label for="raza" class="form-label">Raza</label>
+          <input id="raza" class="form-control" formControlName="raza" placeholder="Mestizo si no tiene" [class.is-invalid]="invalido('raza') || apiError()?.fieldErrors?.['raza']">
+          <div class="invalid-feedback">{{ apiError()?.fieldErrors?.['raza'] ?? 'Ingresá la raza.' }}</div>
+        </div>
+        <div class="col-sm-6">
+          <label for="color" class="form-label">Color</label>
+          <input id="color" class="form-control" formControlName="color" [class.is-invalid]="invalido('color') || apiError()?.fieldErrors?.['color']">
+          <div class="invalid-feedback">{{ apiError()?.fieldErrors?.['color'] ?? 'Ingresá el color.' }}</div>
+        </div>
+      </div>
+      <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-primary" [disabled]="guardando()">
+          @if (guardando()) { <span class="spinner-border spinner-border-sm me-1"></span> }
+          {{ editando ? 'Guardar cambios' : 'Crear mascota' }}
+        </button>
+        <a routerLink="/mascotas" class="btn btn-outline-secondary">Cancelar</a>
+      </div>
+    </form>
+  }
+</div>

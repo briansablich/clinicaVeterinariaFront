@@ -1,55 +1,32 @@
-import { Injectable } from '@angular/core';
-import Mascota from '../models/Mascota';
-import { HttpClient } from '@angular/common/http';
-import Duenio from '../models/Duenio';
-import { DuenioService } from './duenio.service';
-import MascoDuenioDTO from '../models/MascoDuenioDTO';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { Mascota, MascotaRequest } from '../models/Mascota';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class MascotaService {
+  private readonly http = inject(HttpClient);
+  private readonly url = `${environment.apiUrl}/mascotas`;
 
-  private readonly urlRead = "http://localhost:8080/mascotas/traer";
-  private readonly urlCreate = "http://localhost:8080/mascotas/crear";
-  private readonly urlDelete = "http://localhost:8080/mascotas/eliminar/";
-  private readonly urlReadMascoDuenio = "http://localhost:8080/mascotas/traerporid?idmascota=";
-  private readonly urlReadMascotaPorId = "http://localhost:8080/mascotas/traermascotaporid?idmascota=";
-
-  mascotas: Mascota[];
-  duenios: Duenio[];
-
-  constructor(private http: HttpClient, public duenioService: DuenioService) {
-    this.mascotas = [];
-    this.duenios = [];
-    this.duenioService.getDuenios().subscribe({
-      next: (dataDuenio) => {
-        this.duenios = dataDuenio;
-      },
-      error: (e) => {
-        console.log(e);
-      }
-    });
+  listar(raza?: string): Observable<Mascota[]> {
+    const params = raza?.trim() ? new HttpParams().set('raza', raza.trim()) : undefined;
+    return this.http.get<Mascota[]>(this.url, { params });
   }
 
-  getMascotas() {
-    return this.http.get<Mascota[]>(this.urlRead);
+  obtener(id: number): Observable<Mascota> {
+    return this.http.get<Mascota>(`${this.url}/${id}`);
   }
 
-  insertMascota(mascota: Mascota) {
-    return this.http.post(this.urlCreate, mascota);
+  crear(mascota: MascotaRequest): Observable<Mascota> {
+    return this.http.post<Mascota>(this.url, mascota);
   }
 
-  deleteMascota(idMascota: number) {
-    return this.http.delete<any>(this.urlDelete + idMascota)
+  actualizar(id: number, mascota: MascotaRequest): Observable<Mascota> {
+    return this.http.put<Mascota>(`${this.url}/${id}`, mascota);
   }
 
-  getMascoDuenioDTO(idMascota: number){
-    return this.http.get<MascoDuenioDTO>(this.urlReadMascoDuenio + idMascota);
+  eliminar(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.url}/${id}`);
   }
-
-  getMascotaPorId(idmascota: number){
-    return this.http.get<Mascota>(this.urlReadMascotaPorId + idmascota);
-  }
-
 }

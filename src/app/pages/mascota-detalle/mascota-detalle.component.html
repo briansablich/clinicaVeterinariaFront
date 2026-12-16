@@ -1,0 +1,45 @@
+<a routerLink="/mascotas" class="small text-decoration-none">← Volver a mascotas</a>
+
+@if (error()) {
+  <div class="alert alert-danger mt-3">{{ error() }}</div>
+} @else {
+@if (mascota(); as m) {
+  <div class="row g-3 mt-1">
+    <div class="col-md-7">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <span class="display-4 lh-1" aria-hidden="true">{{ emoji(m.especie) }}</span>
+            <div>
+              <h1 class="h2 mb-0">{{ m.nombre }}</h1>
+              <span class="text-secondary">{{ m.especie }}</span>
+            </div>
+          </div>
+          <dl class="row mb-0">
+            <dt class="col-4">Raza</dt><dd class="col-8">{{ m.raza }}</dd>
+            <dt class="col-4">Color</dt><dd class="col-8">{{ m.color }}</dd>
+            <dt class="col-4">N.º de ficha</dt><dd class="col-8">{{ m.id }}</dd>
+          </dl>
+        </div>
+        <div class="card-footer bg-transparent">
+          <a [routerLink]="['/mascotas', m.id, 'editar']" class="btn btn-sm btn-outline-secondary">Editar</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-5">
+      <div class="card h-100">
+        <div class="card-body">
+          <h2 class="h5">Dueño</h2>
+          <p class="fs-5 mb-1">{{ m.duenio.nombre }} {{ m.duenio.apellido }}</p>
+          <p class="text-secondary mb-0">📱 {{ m.duenio.celular }}</p>
+        </div>
+        <div class="card-footer bg-transparent">
+          <a [routerLink]="['/duenios', m.duenio.id, 'editar']" class="btn btn-sm btn-outline-secondary">Editar dueño</a>
+        </div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="text-center text-secondary py-5"><span class="spinner-border"></span></div>
+}
+}
