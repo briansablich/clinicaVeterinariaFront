@@ -1,1 +1,64 @@
-<p>home works!</p>
+<section class="py-4 py-md-5">
+  <h1 class="display-6 fw-semibold">Gestión de dueños y mascotas</h1>
+  <p class="lead text-secondary col-lg-8">
+    Aplicación full-stack de práctica: una API REST en <strong>Java + Spring Boot</strong> y este frontend en
+    <strong>Angular</strong>. Podés registrar dueños, asociarles mascotas, editarlos y eliminarlos.
+  </p>
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <a routerLink="/mascotas" class="btn btn-primary">Ver mascotas</a>
+    <a routerLink="/duenios" class="btn btn-outline-primary">Ver dueños</a>
+    <a [href]="swagger" target="_blank" rel="noopener" class="btn btn-outline-secondary">Probar la API en Swagger</a>
+  </div>
+</section>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card h-100 text-center"><div class="card-body">
+      <div class="display-6 fw-semibold">{{ totalDuenios() ?? '…' }}</div><div class="text-secondary">Dueños</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card h-100 text-center"><div class="card-body">
+      <div class="display-6 fw-semibold">{{ totalMascotas() ?? '…' }}</div><div class="text-secondary">Mascotas</div>
+    </div></div>
+  </div>
+  <div class="col-12 col-md-6">
+    <div class="card h-100"><div class="card-body">
+      <div class="text-secondary small mb-2">Mascotas por especie</div>
+      <div class="d-flex flex-wrap gap-2">
+        @for (e of especies(); track e.especie) {
+          <span class="badge text-bg-light border fs-6 fw-normal">{{ e.especie }} · {{ e.cantidad }}</span>
+        } @empty {
+          <span class="text-secondary">Cargando…</span>
+        }
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h5">Backend</h2>
+      <ul class="mb-0 small">
+        <li>API REST con Spring Boot 3, JPA / Hibernate y DTOs</li>
+        <li>Validaciones y errores en formato ProblemDetail</li>
+        <li>Reglas de negocio: DNI único, no se borra un dueño con mascotas</li>
+        <li>Tests de integración con MockMvc · Docker · Swagger</li>
+      </ul>
+      <a [href]="env.backendRepo" target="_blank" rel="noopener" class="small">Ver código →</a>
+    </div></div>
+  </div>
+  <div class="col-md-6">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h5">Frontend</h2>
+      <ul class="mb-0 small">
+        <li>Angular 19 con componentes standalone y signals</li>
+        <li>Formularios reactivos con validación y errores del servidor</li>
+        <li>Filtro por raza, buscador y confirmaciones de borrado</li>
+        <li>Bootstrap 5 · responsive</li>
+      </ul>
+      <a [href]="env.frontendRepo" target="_blank" rel="noopener" class="small">Ver código →</a>
+    </div></div>
+  </div>
+</div>

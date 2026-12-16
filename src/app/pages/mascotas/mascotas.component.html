@@ -1,38 +1,52 @@
-<div class="d-flex">
-    @for (m of mascotaService.mascotas; track $index) {
-    <div class="card m-3" style="width: 18rem;">
-      <div class="card-body">
-        <h3 class="card-title">{{ m.idMascota }}: {{ m.especie }}</h3>
-        <p class="card-text">Nombre: {{ m.nombre }}, Raza: {{ m.raza }}</p>
-        <p class="card-text">Color: {{ m.color }}</p>
-        <p class="card-text">Duenio: {{ m.duenio }}</p>
-        <h4>Mascotas:</h4>
-        <div>  
-        </div>
-        <!-- <a [routerLink]="['/mascotas/', m.idMascota]" class="btn btn-success m-1">Detalle</a> -->
-        <a [routerLink]="['/crearmascota']" [queryParams]="{ idmascota: m.idMascota}" class="btn btn-primary m-1">Editar</a>
-        <button type="button" class="btn btn-danger m-1" data-bs-toggle="modal"
-          [attr.data-bs-target]="'#deleteModal' + m.idMascota">Eliminar</button>
-  
-        <!-- Modal -->
-        <div class="modal fade" id="deleteModal{{ m.idMascota }}" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
-          <div class="modal-dialog">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h1 class="modal-title fs-5" id="deleteModalLabel">¿Realmente desea eliminar a {{m.idMascota}}: {{ m.nombre }} ?</h1>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-              </div>
-              <div class="modal-body">
-                {{ m.especie }} {{m.raza}} Color: {{m.color}}
-              </div>
-              <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Cancelar</button>
-                <button (click)="deleteMascota(m.idMascota)" type="button" class="btn btn-danger" data-bs-dismiss="modal">Eliminar</button>
+<div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+  <h1 class="h3 mb-0">Mascotas</h1>
+  <a routerLink="/mascotas/nueva" class="btn btn-primary">+ Nueva mascota</a>
+</div>
+
+<input type="search" class="form-control mb-3" placeholder="Filtrar por raza (por ejemplo: retriever, siamés, mestizo)…"
+       [value]="raza()" (input)="filtrar($any($event.target).value)" aria-label="Filtrar por raza">
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+} @else if (mascotas() === null) {
+  <div class="text-center text-secondary py-5"><span class="spinner-border"></span></div>
+} @else {
+  <div class="row g-3">
+    @for (m of mascotas(); track m.id) {
+      <div class="col-sm-6 col-lg-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="d-flex align-items-start gap-3">
+              <span class="fs-1 lh-1" aria-hidden="true">{{ emoji(m.especie) }}</span>
+              <div>
+                <h2 class="h5 card-title mb-0">
+                  <a [routerLink]="['/mascotas', m.id]" class="text-decoration-none">{{ m.nombre }}</a>
+                </h2>
+                <div class="small text-secondary">{{ m.especie }} · {{ m.raza }}</div>
+                <div class="small text-secondary">Color: {{ m.color }}</div>
               </div>
             </div>
+            <p class="small mb-0 mt-3">Dueño: <strong>{{ m.duenio.nombre }} {{ m.duenio.apellido }}</strong></p>
+          </div>
+          <div class="card-footer bg-transparent d-flex gap-2">
+            <a [routerLink]="['/mascotas', m.id]" class="btn btn-sm btn-outline-primary">Ver</a>
+            <a [routerLink]="['/mascotas', m.id, 'editar']" class="btn btn-sm btn-outline-secondary">Editar</a>
+            <button type="button" class="btn btn-sm btn-outline-danger ms-auto" (click)="pedirEliminar(m)">Eliminar</button>
           </div>
         </div>
       </div>
-    </div>
+    } @empty {
+      <p class="text-secondary">No hay mascotas{{ raza() ? ' de raza "' + raza() + '"' : '' }}.</p>
     }
   </div>
+}
+
+@if (aEliminar(); as m) {
+  <app-confirm-dialog
+    title="Eliminar mascota"
+    [message]="'¿Querés eliminar a ' + m.nombre + ' (' + m.especie + ', ' + m.raza + ')?'"
+    [error]="errorEliminar()"
+    [busy]="eliminando()"
+    (confirmed)="confirmarEliminar()"
+    (cancelled)="aEliminar.set(null)" />
+}

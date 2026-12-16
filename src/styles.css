@@ -1,11 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
-.hoverLink:hover{
-    background-color: lightcoral;
-    text-decoration: double;
-    transition: all background-color 0.3s;
-    color: blue !important;
+/* Estilos globales: Bootstrap 5 se carga desde angular.json */
+body {
+  background-color: #f6f8fb;
 }
 
-.hoverLink{
-    border-radius: 10%;
+.card {
+  border-color: #e3e8ef;
 }

@@ -1,0 +1,20 @@
+@if (demo) {
+  <div class="bg-warning-subtle border-bottom border-warning-subtle small py-2">
+    <div class="container d-flex flex-wrap gap-2 align-items-center justify-content-between">
+      <span>🧪 <strong>Demo</strong> con datos ficticios. Podés crear, editar y borrar: todo vuelve a su estado inicial cada 6 horas.</span>
+      @switch (status()) {
+        @case ('waking') {
+          <span class="d-inline-flex align-items-center gap-2">
+            <span class="spinner-border spinner-border-sm" role="status"></span>
+            Despertando el servidor (plan gratuito), puede tardar hasta un minuto…
+          </span>
+        }
+        @case ('offline') {
+          <span class="text-danger">El servidor no responde. Probá recargar en un rato.</span>
+        }
+      }
+    </div>
+  </div>
+} @else if (status() === 'offline' || status() === 'waking') {
+  <div class="alert alert-danger rounded-0 mb-0 small">No se pudo conectar con la API en <code>localhost:8080</code>. ¿Está corriendo el backend?</div>
+}

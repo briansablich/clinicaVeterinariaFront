@@ -1,39 +1,31 @@
-import { Injectable } from '@angular/core';
-import Duenio from '../models/Duenio';
 import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { Duenio, DuenioRequest } from '../models/Duenio';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class DuenioService {
+  private readonly http = inject(HttpClient);
+  private readonly url = `${environment.apiUrl}/duenios`;
 
-  private readonly urlRead = "http://localhost:8080/duenio/traer";
-  private readonly urlCreate = "http://localhost:8080/duenio/crear";
-  private readonly urlDelete = "http://localhost:8080/duenio/eliminar/";
-  private readonly urlReadForId = "http://localhost:8080/duenio/traer/";
-
-  
-
-  duenios: Duenio[];
-
-  constructor(private http: HttpClient) {
-    this.duenios = [];
+  listar(): Observable<Duenio[]> {
+    return this.http.get<Duenio[]>(this.url);
   }
 
-  getDuenios() {
-    return this.http.get<Duenio[]>(this.urlRead);
+  obtener(id: number): Observable<Duenio> {
+    return this.http.get<Duenio>(`${this.url}/${id}`);
   }
 
-  getDuenioId(idDuenio: number){
-    return this.http.get(this.urlReadForId + idDuenio);
+  crear(duenio: DuenioRequest): Observable<Duenio> {
+    return this.http.post<Duenio>(this.url, duenio);
   }
 
-  insertDuenio(duenio: Duenio) {
-    return this.http.post<Duenio>(this.urlCreate, duenio);
+  actualizar(id: number, duenio: DuenioRequest): Observable<Duenio> {
+    return this.http.put<Duenio>(`${this.url}/${id}`, duenio);
   }
 
-  deleteDuenio(idDuenio: number){
-    return this.http.delete<any>(this.urlDelete + idDuenio);
+  eliminar(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.url}/${id}`);
   }
-
 }

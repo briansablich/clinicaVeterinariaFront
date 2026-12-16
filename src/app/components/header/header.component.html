@@ -1,16 +1,17 @@
-<nav class="navbar bg-primary navbar-expand-lg" data-bs-theme="dark">
-    <div class="container-fluid">
-      <a class="navbar-brand p-4" routerLink="/">Home</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-        <div class="navbar-nav">
-          <a class="nav-link p-3 hoverLink" routerLink="/duenios">Dueños</a>
-          <a class="nav-link p-3 hoverLink" routerLink="/mascotas">Mascotas</a>
-          <a class="nav-link p-3 hoverLink" routerLink="/crearduenio">Crear dueño</a>
-          <a class="nav-link p-3 hoverLink" routerLink="/crearmascota">Crear mascota</a>
-        </div>
+<nav class="navbar navbar-expand-md bg-primary" data-bs-theme="dark">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" routerLink="/">🐾 Clínica Veterinaria</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
+            aria-controls="nav" aria-expanded="false" aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <div class="navbar-nav ms-auto gap-md-1">
+        <a class="nav-link" routerLink="/duenios" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dueños</a>
+        <a class="nav-link" routerLink="/mascotas" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Mascotas</a>
+        <a class="btn btn-light btn-sm ms-md-2 my-1 my-md-0 align-self-md-center" routerLink="/duenios/nuevo">+ Dueño</a>
+        <a class="btn btn-outline-light btn-sm ms-md-1 my-1 my-md-0 align-self-md-center" routerLink="/mascotas/nueva">+ Mascota</a>
       </div>
     </div>
-  </nav>
+  </div>
+</nav>

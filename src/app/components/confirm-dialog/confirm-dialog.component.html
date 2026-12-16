@@ -1,0 +1,26 @@
+<div class="modal d-block" tabindex="-1" role="dialog" aria-modal="true" (click)="cancelled.emit()">
+  <div class="modal-dialog modal-dialog-centered" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5">{{ title() }}</h2>
+        <button type="button" class="btn-close" aria-label="Cerrar" (click)="cancelled.emit()"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-0">{{ message() }}</p>
+        @if (error()) {
+          <div class="alert alert-warning mt-3 mb-0">{{ error() }}</div>
+        }
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" (click)="cancelled.emit()">Cancelar</button>
+        @if (!error()) {
+          <button type="button" class="btn btn-danger" [disabled]="busy()" (click)="confirmed.emit()">
+            @if (busy()) { <span class="spinner-border spinner-border-sm me-1"></span> }
+            {{ confirmLabel() }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop show"></div>
