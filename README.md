@@ -4,7 +4,7 @@ Frontend en Angular para la [API REST de Clínica Veterinaria](https://github.co
 
 > Basado en un ejercicio práctico del curso **Desarrollo de APIs con Spring Boot** de [TodoCode Academy](https://todocodeacademy.com), extendido con un frontend completo y una demo pública.
 
-**Demo:** _próximamente_
+**Demo:** [clinica-veterinaria-front.vercel.app](https://clinica-veterinaria-front.vercel.app) · **API (Swagger):** [clinicaveterinaria-api.onrender.com/swagger-ui.html](https://clinicaveterinaria-api.onrender.com/swagger-ui.html)
 
 ## Stack
 
