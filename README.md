@@ -2,6 +2,8 @@
 
 Frontend en Angular para la [API REST de Clínica Veterinaria](https://github.com/briansablich/clinicaveterinaria) (Java + Spring Boot). Permite ver, crear y eliminar **dueños** y **mascotas**.
 
+> Forma parte de un ejercicio práctico del curso **Desarrollo de APIs con Spring Boot** de [TodoCode Academy](https://todocodeacademy.com).
+
 ## Stack
 
 - Angular 19 (componentes standalone, nuevo control flow `@for`)
